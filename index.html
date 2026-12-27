@@ -451,6 +451,13 @@
     }
     .strip .btn { margin: 0.25rem; }
     .hero-actions .btn { margin: 0; }
+    #ceo-shaman .ceo-panel { width: 100%; max-width: 52rem; }
+    #ceo-shaman .ceo-panel h2 { margin: 0.8rem 0 1rem; }
+    #ceo-shaman .ceo-panel h3 { margin-top: 1.35rem; color: var(--accent); }
+    #ceo-shaman .ceo-panel p { max-width: 68ch; margin-top: 0.75rem; }
+    #ceo-shaman .ceo-panel a:not(.btn) { text-decoration: underline; text-underline-offset: 0.15em; }
+    #ceo-shaman .ceo-panel .btn { margin-top: 1.15rem; }
+    #ceo-shaman .ceo-panel .ceo-note { font-size: 1.05rem; color: var(--muted); }
     .card, .folio-item, .strip, .seat-callout, .babalog-hero,
     .podcast-episode.is-highlight, .blog-subscribe-frame,
     .podcast-episode-frame, .calendly-frame, .contact-card,
@@ -943,6 +950,8 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/assets/launchpad-motion.css" />
+  <script src="/assets/launchpad-motion.js" defer></script>
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
@@ -1103,6 +1112,13 @@
       </div>
       <div class="wrap">
         <div class="hero-brand">
+          <div class="orbit orbit-c" aria-hidden="true"></div>
+          <div class="orbit" aria-hidden="true"><span class="orbit-pip"></span></div>
+          <div class="orbit orbit-b" aria-hidden="true"><span class="orbit-pip"></span></div>
+          <a class="orbit-label" href="#services">STRATEGY</a>
+          <a class="orbit-label" href="#launchpad-lab">AI &amp; WEB3</a>
+          <a class="orbit-label" href="#work">DESIGN</a>
+          <button class="motion-control" type="button" id="motion-control" aria-pressed="false" hidden>Pause motion</button>
           <img
             src="/assets/brand/adbongo-logo.png"
             width="606"
@@ -1112,17 +1128,18 @@
           />
         </div>
         <div class="hero-copy">
-          <p class="eyebrow">Player 1 · Advocacy Launchpad · Est. 2007</p>
-          <h1>Advocacy Launchpad for business systems that last.</h1>
+          <p class="eyebrow">ADVOCACY LAUNCHPAD / EST. 2007</p>
+          <h1>Advocacy Launchpad for <em>business systems that last.</em></h1>
           <p class="lead" id="hero-tagline">
             Adbongo is a strategic advisory for innovators navigating disruption. We combine blue ocean strategy, ethical AI, Bitcoin, Web3, governance, and regenerative systems to help organizations design, adapt, and build what comes next.
           </p>
           <p class="feed-meta" style="max-width:36rem;margin:0 auto 1rem;">
             Nearly twenty years of consulting across industries—upgrading the legal, social, financial, and technical layers of organizations, especially digital and decentralized ones.
           </p>
-          <p class="hp-bar" aria-hidden="true">HP ████████░░ Quest: Reinstated</p>
+          <p class="hp-bar">STRATEGY · RESEARCH · TECHNOLOGY</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-cta" href="#consult">Consult</a>
+            <a class="btn btn-primary" href="#ceo-shaman">CEO Shaman</a>
+            <a class="btn btn-ghost" id="hero-cta" href="#consult">Consult</a>
             <a class="btn btn-ghost" href="#daomaker">DAO Maker seats</a>
             <a class="btn btn-ghost" href="#babalog">Babalog</a>
           </div>
@@ -1145,7 +1162,35 @@
           </div>
         </div>
       </div>
+      <div class="launchpad-path-wrap">
+        <nav class="launch-paths" aria-label="Explore AdBongo">
+          <a href="#ceo-shaman"><span>01 / Advisory</span><strong>CEO Shaman →</strong><small>Three-month personal strategic advisory.</small></a>
+          <a href="#launchpad-lab"><span>02 / Technology</span><strong>Enter the Launchpad Lab →</strong><small>Digital organizations, GitHub, AI and Web3.</small></a>
+          <a href="#work"><span>03 / Creative</span><strong>Explore the work →</strong><small>Portfolio, brand design and advocacy.</small></a>
+        </nav>
+      </div>
     </div>
+
+    <section id="ceo-shaman" aria-labelledby="ceo-shaman-heading">
+      <div class="wrap">
+        <div class="card ceo-panel">
+          <p class="eyebrow-tag">CEO Shaman · Private advisory</p>
+          <h2 id="ceo-shaman-heading">Who’s your Merlin?</h2>
+          <p><a href="https://searcharchives.bl.uk/catalog/040-002108087">In the Arthurian legends, King Arthur had Merlin</a>. <a href="https://history.rcp.ac.uk/johndee">At the court of Elizabeth I, John Dee brought together mathematics, navigation, and astrology</a>. The old stories and the history point to a role I think leaders still need: someone outside the usual circle who can tell you what others won’t.</p>
+          <p>CEO Shaman is my version of that role. I work directly with founders and CEOs who want business judgment and Yorùbá Ifá at the same table. Bring me the decision you can’t delegate: what to launch, which opportunity to turn down, or how to grow without losing what made the business yours.</p>
+          <p>I’m Baba John Bush, a Babaláwo, the founder of AdBongo, and a Juris Doctor. For years, businesses hired me to sharpen their positioning and figure out how to take it to market. On past client projects, I brought in research support from two universities and drew on university marketing and PR teams. My <a href="#work">AdBongo portfolio</a> and <a href="#testimonials">LinkedIn recommendations</a> show the work I’ve done and what clients say about working with me.</p>
+          <p>An Ifá reading is part of how we work. I follow the traditional process I was trained in to explore the decision you bring. Then we look at what the reading points to alongside the facts of your business and decide what to do next. This is for leaders who trust Ifá enough to take the reading seriously and still want to make the final call themselves.</p>
+          <p>I’ll teach you how to use a private GitHub workspace to run the day-to-day: track priorities, record decisions, and keep your team’s playbooks in one place. We’ll pick a workflow you actually use and bring AI into it, whether that means turning meeting notes into tasks or pulling together a weekly update. You and your team keep control of what the AI can see and do.</p>
+          <h3>The three-month retainer</h3>
+          <p>I’m taking on just <strong>three CEO Shaman clients in 2027</strong>. <strong>$3,000 per month, or $1,000 USD equivalent per month when paid in Bitcoin or gold.</strong> We meet every other week for six private calls. At the end of the three months, you’ll receive a written strategy brief covering what we decided, what’s still open, and what I recommend you do next.</p>
+          <p>You work directly with me. University partnerships, research support, and marketing or PR execution aren’t included in this retainer.</p>
+          <p><strong>To start the CEO Shaman retainer, you’ll need to join the Advocacy Launchpad PMA (Private Membership Association).</strong></p>
+          <a class="btn btn-primary" href="mailto:baba@adbongo.io?subject=CEO%20Shaman%20inquiry">Request a private conversation</a>
+          <p>Email me with the decision you’re facing and a sentence about your business.</p>
+          <p class="ceo-note">Business strategy and Ifá guidance. Not legal advice or legal representation.</p>
+        </div>
+      </div>
+    </section>
 
     <section style="background:linear-gradient(135deg,#1b7a3d,#145c2e);border-top:4px solid #000;border-bottom:4px solid #000;padding:2.5rem 0;">
       <div class="wrap" style="max-width:56rem;">
@@ -1163,13 +1208,13 @@
     <section style="background:var(--bg-deep);border-bottom:4px solid #000;padding:2.5rem 0;">
       <div class="wrap" style="max-width:56rem;">
         <article class="card" style="text-align:center;">
-          <span class="eyebrow-tag">🎧 Featured Playlist</span>
+          <span class="eyebrow-tag">🎧 Featured Course</span>
           <h2 style="font-size:1.35rem;line-height:1.4;color:#fff;text-shadow:2px 2px 0 #000;margin-bottom:1.5rem;">Legal Engineering 101</h2>
-          <img src="/assets/podcast/legal-engineering-101.jpg" alt="Legal Engineering 101 Playlist" style="width:100%;max-width:500px;height:auto;border:4px solid #000;box-shadow:var(--shadow);margin:0 auto 1.5rem;display:block;" />
+          <img src="/assets/podcast/legal-engineering-101.jpg" alt="Legal Engineering 101" style="width:100%;max-width:500px;height:auto;border:4px solid #000;box-shadow:var(--shadow);margin:0 auto 1.5rem;display:block;" />
           <p style="font-size:1.2rem;line-height:1.6;margin-bottom:1.5rem;">
-            Explore the intersection of law, technology, and digital organizations. A curated playlist for founders, builders, and legal innovators.
+            Explore the intersection of law, technology, and digital organizations. Explore LexClinic’s curriculum, including audio and video lessons for founders, builders, and legal innovators.
           </p>
-          <a class="btn btn-primary" href="https://open.spotify.com/playlist/legal-engineering-101" target="_blank" rel="noopener noreferrer">Listen on Spotify →</a>
+          <a class="btn btn-primary" href="https://lex.clinic/101/" target="_blank" rel="noopener noreferrer">Explore Legal Engineering 101 →</a>
         </article>
       </div>
     </section>
