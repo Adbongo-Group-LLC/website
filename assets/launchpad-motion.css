@@ -169,3 +169,13 @@ body{overflow-x:clip;overflow-wrap:anywhere}
   .ceo-torch{animation-duration:1.65s;}
   .ceo-ember{animation-duration:2.2s;}
 }
+
+/* Aragamago collectible avatar */
+#aragamago{align-items:center;scroll-margin-top:1rem;margin-bottom:2.25rem;}
+.aragamago-art{background:radial-gradient(ellipse at 50% 48%,#264b35 0%,#102b22 64%,#081e17 100%);border:1px solid #60805c;border-radius:8px;padding:clamp(1rem,3vw,2rem);display:grid;place-items:center;}
+.aragamago-art img{max-width:25rem;width:100%;height:auto;image-rendering:pixelated;}
+#aragamago .nft-copy{padding:clamp(1rem,3vw,2rem);}
+#aragamago .nft-copy h3{font-size:clamp(1.5rem,3vw,2rem);color:#c9ea8e;margin:.5rem 0 1rem;}
+#aragamago .nft-copy p{font-size:1rem;line-height:1.65;}
+#aragamago .nft-copy .notice{font-size:.82rem;}
+@media(max-width:719px){.aragamago-art img{max-width:19rem;}.aragamago-art{padding:1rem;}}
