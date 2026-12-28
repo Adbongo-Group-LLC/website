@@ -37,7 +37,7 @@ header {background:#061a15f5;border-bottom:1px solid #517149;box-shadow:none;bac
 .hero .hero-actions{justify-content:flex-start;gap:.65rem}
 .hero .hero-podcast{justify-content:flex-start}
 .hero-brand{position:relative;order:0;aspect-ratio:1;display:grid;place-items:center;max-width:32rem;width:100%;margin:auto;isolation:isolate}
-.hero-brand img{width:53%;height:auto;position:relative;z-index:2;border:0;box-shadow:0 0 48px #b9ec7530;margin:0;border-radius:50%;clip-path:circle(43.8%);background:transparent;image-rendering:auto;}
+.hero-brand img{width:47%;height:auto;position:relative;z-index:2;border:0;box-shadow:none;filter:drop-shadow(0 0 20px #b9ec7530);margin:0;border-radius:0;clip-path:none;background:transparent;image-rendering:pixelated;}
 .orbit{position:absolute;inset:8%;border:1px solid #b2d76e55;border-radius:50%;pointer-events:none;}
 .orbit.orbit-b{inset:18%;border-style:dashed;border-color:#b2d76e66}
 .orbit.orbit-c{inset:1%;border-color:#d2a65f44}
