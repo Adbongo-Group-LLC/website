@@ -41,7 +41,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after { transition: none !important; }
+      html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { animation: none !important; }
       .butterflies, .hero-leaves, .scanlines, .rocket-field { display: none !important; }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -950,8 +951,8 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/assets/launchpad-motion.css?v=ceo-fire-1" />
-  <script src="/assets/launchpad-motion.js?v=ceo-fire-1" defer></script>
+  <link rel="stylesheet" href="/assets/launchpad-motion.css?v=mobile-motion-2" />
+  <script src="/assets/launchpad-motion.js?v=mobile-motion-2" defer></script>
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>

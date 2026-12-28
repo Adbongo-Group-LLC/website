@@ -78,7 +78,7 @@ section h2,.babalog-hero h2{font-family:var(--font-body);font-size:clamp(1.6rem,
 #ceo-shaman .ceo-panel .ceo-note{font-size:.85rem;}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:1.75rem}.hero-brand{max-width:min(82vw,25rem)}.hero h1{font-size:clamp(2.25rem,7vw,3.6rem)}.hero .wrap{max-width:46rem}.nav{padding:.6rem 1rem}.nav-links{gap:.25rem .5rem}.nav-links>a:not(.btn),.nav-drop>summary{font-size:.8rem}}
 @media(max-width:540px){.hero{padding:2.6rem 0 1.5rem}.launch-paths{grid-template-columns:1fr;margin-top:2rem}.launch-paths a{padding:.95rem 1rem}.hero-actions .btn{font-size:.8rem}.hero .hero-podcast{display:none}.hero-brand{max-width:76vw}.card,.folio-item{padding:1rem}.timeline-item{grid-template-columns:1fr;}header{position:relative}.nav-links{gap:0 .65rem;}.nav-links>a:not(.btn),.nav-drop>summary{min-height:36px}.logo-mark svg{width:1.6rem}}
-@media(prefers-reduced-motion:reduce){.orbit-pip{animation:none!important}.motion-control{display:none!important}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .orbit-pip{animation:none!important}}
 /* Avoid legacy fixed-width gallery/menu overflow and lead with motion on phones. */
 body{overflow-x:clip;overflow-wrap:anywhere}
 .nav-drop:not([open]) .nav-drop-menu{display:none}
@@ -130,4 +130,42 @@ body{overflow-x:clip;overflow-wrap:anywhere}
 .ceo-art-motion:focus-visible{outline:2px solid #f5bb6d;outline-offset:3px;}
 .motion-off .ceo-fire *{animation-play-state:paused!important}
 @media(max-width:640px){.ceo-illustration{margin:1rem 0 1.4rem;}.ceo-art{margin-inline:-.55rem;width:calc(100% + 1.1rem);border-radius:5px;}.ceo-art-motion{font-size:.65rem;}}
-@media(prefers-reduced-motion:reduce){.ceo-fire *{animation:none!important}.ceo-art-motion{display:none!important}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .ceo-fire *{animation:none!important}}
+
+/* Phone-friendly motion: avoid compositing-dependent screen blend;
+   move the visible flame cores and sparks using opacity and transforms. */
+.ceo-fire{z-index:1;}
+.ceo-torch,.ceo-jet-glow,.ceo-ember{mix-blend-mode:normal;will-change:transform,opacity;}
+.ceo-torch{
+  background:radial-gradient(ellipse at 50% 76%,#fff4a0d9 0%,#b9ff5aa0 24%,#6cda4160 45%,transparent 73%);
+  animation:ceo-torch-flicker 1.9s ease-in-out infinite;
+}
+.ceo-torch::after{
+  content:"";position:absolute;bottom:16%;left:33%;width:34%;height:72%;
+  background:radial-gradient(ellipse at 50% 80%,#ffffbbdf 0%,#c4ff77b3 22%,#68d83565 46%,transparent 73%);
+  transform-origin:50% 100%;animation:ceo-flame-core 2.2s ease-in-out infinite;
+}
+.ceo-torch-right::after{animation-delay:-1s;}
+@keyframes ceo-torch-flicker{
+  0%,100%{opacity:.56;transform:translateX(-5%) scale(.86,.93)}
+  32%{opacity:.95;transform:translateX(5%) scale(1.16,1.22)}
+  65%{opacity:.63;transform:translateX(-2%) scale(.94,1.03)}
+}
+@keyframes ceo-flame-core{
+  0%,100%{transform:translate(-12%,0) rotate(-13deg) scaleY(.73);opacity:.6}
+  45%{transform:translate(14%,-6%) rotate(10deg) scaleY(1.2);opacity:1}
+}
+.ceo-jet-glow{background:radial-gradient(ellipse at 68% 34%,#fff1a777 0%,#ffdc514d 32%,#ff810c27 57%,transparent 76%);animation:ceo-jet-flicker 2.5s ease-in-out infinite;}
+@keyframes ceo-jet-flicker{0%,100%{opacity:.32;transform:scale(.96)}50%{opacity:.84;transform:scale(1.06)}}
+.ceo-ember{width:clamp(4px,.46vw,6px);height:auto;aspect-ratio:1;box-shadow:0 0 5px 2px #ffb32a;animation-duration:2.6s;}
+.ceo-ember.e2,.ceo-ember.e4,.ceo-ember.e5{width:4px;}
+@keyframes ceo-ember-drift{0%{opacity:0;transform:translate(0,0) scale(.75)}22%{opacity:1}78%{opacity:.75}100%{opacity:0;transform:translate(-9vw,5vw) scale(.45)}}
+.motion-off .ceo-torch::after{animation-play-state:paused!important}
+.motion-control[hidden],.ceo-art-motion[hidden]{display:none!important}
+@media(max-width:640px){
+  .orbit-pip{animation-duration:8s;}
+  .orbit-b .orbit-pip{animation-duration:11s;}
+  .orbit-pip:after{width:12px;height:12px;left:calc(50% - 6px);top:-6px;}
+  .ceo-torch{animation-duration:1.65s;}
+  .ceo-ember{animation-duration:2.2s;}
+}
