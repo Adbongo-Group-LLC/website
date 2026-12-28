@@ -574,6 +574,21 @@
       border: 0;
       display: block;
     }
+    /* Place the existing portrait avatar player inside the biography card. */
+    #about .about-avatar-video {
+      max-width: 22rem;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: 1px solid #517149;
+      border-radius: 8px;
+      margin: 0 auto;
+    }
+    @media (min-width: 720px) {
+      #about .about-bio {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(1rem, 2.5vw, 2rem);
+      }
+    }
     .about-bio-copy .role {
       font-family: var(--font-pixel);
       font-size: 0.55rem;
@@ -1235,24 +1250,16 @@
         <section id="about" aria-labelledby="about-heading">
       <div class="wrap">
         <h2 id="about-heading">About</h2>
-        <div class="heygen-frame">
-          <iframe
-            src="https://app.heygen.com/embeds/ee6fabfa6eef43eab6244b711761b209"
-            title="HeyGen AI introduction video"
-            allow="encrypted-media; fullscreen"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
-        </div>
         <div class="about-bio">
-          <img
-            class="about-bio-pic"
-            src="/assets/brand/adbongo-logo-pixel.webp"
-            width="220"
-            height="220"
-            alt="Pixel-art Adbongo monkey emblem"
-            loading="eager"
-          />
+          <div class="heygen-frame about-avatar-video">
+            <iframe
+              src="https://app.heygen.com/embeds/ee6fabfa6eef43eab6244b711761b209"
+              title="Baba John’s AI avatar introduction"
+              allow="encrypted-media; fullscreen"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
           <div class="about-bio-copy">
             <h3>Baba John (John Bush), JD</h3>
             <p class="role">Managing Partner · Adbongo Group LLC · Advocacy Launchpad</p>
