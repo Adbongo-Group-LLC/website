@@ -105,3 +105,29 @@ body{overflow-x:clip;overflow-wrap:anywhere}
   .hero-brand .orbit-label:nth-of-type(3){bottom:0;left:50%;transform:translateX(-50%);}
   .hero-brand .motion-control{bottom:-1.15rem;}
 }
+
+/* CEO Shaman: restored artwork, animated torch fire and rocket embers. */
+.ceo-illustration{width:100%;margin:1.2rem 0 1.7rem;}
+.ceo-art{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;margin:0;border:1px solid #b5d86a50;border-radius:8px;box-shadow:0 12px 28px #020f0b88;background:#061a15;}
+.ceo-art img{display:block;width:100%;height:auto;image-rendering:auto;}
+.ceo-fire{pointer-events:none;position:absolute;inset:0;overflow:hidden;}
+.ceo-torch,.ceo-jet-glow{position:absolute;mix-blend-mode:screen;pointer-events:none;}
+.ceo-torch{background:radial-gradient(ellipse at 50% 76%,#ffef6cbb 0%,#b4ff3860 29%,#45be1b30 49%,transparent 73%);transform-origin:50% 84%;animation:ceo-torch-flicker 2.7s ease-in-out infinite;}
+.ceo-torch-left{left:12.4%;top:2.8%;width:11.4%;height:20%;}
+.ceo-torch-right{left:78.8%;top:46%;width:8.8%;height:16.5%;animation-delay:-1.15s;}
+.ceo-jet-glow{left:33%;top:44%;width:34%;height:49%;background:radial-gradient(ellipse at 68% 34%,#fff1a775 0%,#ffdc5148 32%,#ff810c24 57%,transparent 76%);clip-path:polygon(0 74%,72% 2%,95% 8%,100% 38%,29% 100%);animation:ceo-jet-flicker 3.2s ease-in-out infinite;}
+.ceo-ember{position:absolute;width:clamp(2px,.38vw,5px);aspect-ratio:1;background:#ffe79d;box-shadow:0 0 6px 2px #ffb32a;opacity:0;animation:ceo-ember-drift 3.4s linear infinite;mix-blend-mode:screen;}
+.ceo-ember.e1{left:60%;top:50%;animation-delay:-.6s}
+.ceo-ember.e2{left:55%;top:58%;animation-delay:-1.8s;width:3px}
+.ceo-ember.e3{left:48%;top:64%;animation-delay:-2.4s;}
+.ceo-ember.e4{left:42%;top:72%;animation-delay:-1.1s;width:2px}
+.ceo-ember.e5{left:58%;top:60%;animation-delay:-2.9s;width:3px}
+@keyframes ceo-torch-flicker{0%,100%{opacity:.42;transform:scale(.95,1)}34%{opacity:.77;transform:scale(1.08,1.05)}68%{opacity:.52;transform:scale(.98,1.08)}}
+@keyframes ceo-jet-flicker{0%,100%{opacity:.4}50%{opacity:.8}}
+@keyframes ceo-ember-drift{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}80%{opacity:.4}100%{opacity:0;transform:translate(-7vw,3vw)}}
+.ceo-art-motion{display:block;margin:.45rem 0 0 auto;background:transparent;color:var(--muted);border:1px solid #62805b;border-radius:5px;font:600 .72rem var(--font-body);padding:.45rem .65rem;cursor:pointer;min-height:36px;}
+.ceo-art-motion[hidden]{display:none;}
+.ceo-art-motion:focus-visible{outline:2px solid #f5bb6d;outline-offset:3px;}
+.motion-off .ceo-fire *{animation-play-state:paused!important}
+@media(max-width:640px){.ceo-illustration{margin:1rem 0 1.4rem;}.ceo-art{margin-inline:-.55rem;width:calc(100% + 1.1rem);border-radius:5px;}.ceo-art-motion{font-size:.65rem;}}
+@media(prefers-reduced-motion:reduce){.ceo-fire *{animation:none!important}.ceo-art-motion{display:none!important}}
