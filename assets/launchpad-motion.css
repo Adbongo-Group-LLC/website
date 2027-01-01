@@ -41,9 +41,9 @@ header {background:#061a15f5;border-bottom:1px solid #517149;box-shadow:none;bac
 .orbit{position:absolute;inset:8%;border:0;pointer-events:none;}
 .orbit.orbit-b{inset:18%;}
 .orbit.orbit-c{inset:1%;}
-/* Match the chunky near-black outline on the pixel monkey emblem. All three rings use the same stroke width. */
+/* Match the chunky outline on the pixel monkey emblem with a bright arcade-gold stroke. All three rings use the same stroke width. */
 .orbit-ring{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;}
-.orbit-ring path{fill:none;stroke:#040b06;stroke-width:4px;stroke-linejoin:miter;stroke-linecap:square;}
+.orbit-ring path{fill:none;stroke:#ffd27a;stroke-width:4px;stroke-linejoin:miter;stroke-linecap:square;}
 @media(max-width:640px){
   .hero-brand .orbit{inset:5%;}
   .hero-brand .orbit.orbit-b{inset:9.5%;}
